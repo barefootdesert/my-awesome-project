@@ -1,0 +1,283 @@
+:root {
+    /* Палитра */
+    --color-bg: #33352c;
+    --color-fg: #f5f5d3;
+    --color-blocks: #798262;
+    --color-muted: #e1b270;
+    --color-primary: #e3ddd3;
+    --color-danger: #b00020;
+    --color-success: #28a745;
+
+    /* Типографика */
+    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+    /* Отступы (ритм) */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 16px;
+    --space-4: 24px;
+    --space-5: 40px;
+
+    /* Скругления и тени */
+    --radius: 8px;
+    --shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Тёмная тема (опционально, но рекомендуется) */
+body.theme-dark {
+    --color-bg: #4c2b12;
+    --color-fg: #f5f5d3;
+    --color-blocks: #7f5235;
+    --color-muted: #e1b270;
+    --color-primary: #e3ddd3;
+}
+
+/* Базовые стили для всей страницы */
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-body);
+    line-height: 1.6;
+}
+/* Стили для шапки */
+.site-header {
+    background-color: var(--color-bg);
+    padding: var(--space-3);
+    box-shadow: var(--shadow);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.site-header__logo {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--color-primary);
+    font-family: 'Anaktoria', sans-serif;
+}
+
+.site-nav__list {
+    list-style: none;
+    display: flex;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+}
+
+.site-nav__link {
+    text-decoration: none;
+    color: var(--color-fg);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius);
+    transition: background-color 0.3s ease;
+}
+
+.site-nav__link:hover,
+.site-nav__link:focus-visible {
+    background-color: var(--color-primary);
+    color: white;
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* Стили для "хлебных крошек" */
+.breadcrumbs {
+    padding: var(--space-2) var(--space-3);
+    background-color: var(--color-bg);
+    margin-bottom: var(--space-4);
+}
+
+.breadcrumbs__link {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.breadcrumbs__link:hover,
+.breadcrumbs__link:focus-visible {
+    text-decoration: underline;
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.breadcrumbs__separator {
+    margin: 0 var(--space-2);
+    color: var(--color-muted);
+}
+
+.breadcrumbs__current {
+    font-weight: bold;
+    color: var(--color-fg);
+}
+
+/* Стили для основного контента */
+main {
+    padding: var(--space-4) var(--space-3);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+section {
+    margin-bottom: var(--space-5);
+    padding: var(--space-4);
+    background-color: var(--color-blocks);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.section__title {
+    font-family: 'Anaktoria', sans-serif;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: var(--space-3);
+    color: var(--color-primary);
+    font-family: 'Anaktoria', sans-serif;
+}
+
+h2 {
+    font-size: 1.8rem;
+    margin-bottom: var(--space-2);
+    color: var(--color-fg);
+    font-family: 'Anaktoria', sans-serif;
+}
+
+p {
+    margin-bottom: var(--space-3);
+    line-height: 1.7;
+}
+
+/* Стили для подвала */
+footer {
+    background-color: var(--color-fg);
+    color: var(--color-bg);
+    text-align: center;
+    padding: var(--space-3);
+    margin-top: var(--space-5);
+}
+
+footer p {
+    margin: var(--space-1) 0;
+}
+.hero {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.2)),
+                url('assets/bag.jpg') center/cover no-repeat;
+    color: white;
+    text-align: center;
+    padding: var(--space-5) var(--space-3);
+    border-radius: var(--radius);
+    margin-bottom: var(--space-5);
+}
+
+.hero h2 {
+    font-size: 2.8rem;
+    margin-bottom: var(--space-3);
+    font-family: 'Anaktoria'
+}
+/* Стили для модального окна */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal__content {
+    background-color: var(--color-bg);
+    padding: var(--space-4);
+    width: 90%;
+    max-width: 400px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    position: relative;
+}
+
+.modal__close-btn {
+    position: absolute;
+    top: var(--space-2);
+    right: var(--space-2);
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--color-muted);
+}
+
+.modal__close-btn:hover,
+.modal__close-btn:focus-visible {
+    color: var(--color-danger);
+    outline: 2px solid var(--color-danger);
+    outline-offset: 2px;
+}
+
+/* Стили для формы */
+.form__group {
+    margin-bottom: var(--space-4);
+}
+
+.form__label {
+    display: block;
+    margin-bottom: var(--space-2);
+    font-weight: bold;
+}
+
+.form__input,
+.form__select,
+.form__textarea {
+    width: 100%;
+    padding: var(--space-2);
+    border: 1px solid var(--color-muted);
+    border-radius: var(--radius);
+    font-family: var(--font-body);
+    font-size: 1rem;
+}
+
+.form__input:focus-visible,
+.form__select:focus-visible,
+.form__textarea:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-color: var(--color-primary);
+}
+
+.form__submit-btn {
+    background-color: var(--color-primary);
+    color: white;
+    border: none;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.form__submit-btn:hover,
+.form__submit-btn:focus-visible {
+    background-color: #0056b3;
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.form__success-message {
+    display: none;
+    text-align: center;
+    margin-top: var(--space-4);
+    color: var(--color-success);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
